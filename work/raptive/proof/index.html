@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WKSZ7DQC');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raptive Apollo Sending Plan | James Praise</title>
+<meta name="description" content="James Praise's review of Raptive's cold email sending setup from public DNS, and his plan for moving it onto Apollo." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Raptive Apollo Sending Plan | James Praise" />
+<meta property="og:description" content="James Praise's review of Raptive's cold email sending setup from public DNS, and his plan for moving it onto Apollo." />
+<meta property="og:url" content="https://jamespraise.xyz/work/raptive/proof/" />
+<meta property="og:image" content="https://jamespraise.xyz/assets/images/og/work/raptive-proof.jpg?v=20261024" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Raptive Apollo Sending Plan | James Praise" />
+<meta name="twitter:description" content="James Praise's review of Raptive's cold email sending setup from public DNS, and his plan for moving it onto Apollo." />
+<meta name="twitter:image" content="https://jamespraise.xyz/assets/images/og/work/raptive-proof.jpg?v=20261024" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://jamespraise.xyz/work/raptive/proof/" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=23" />
+<style>
+  .proof-wrap { max-width: 760px; margin: 0 auto; padding: 100px 16px 80px; }
+  .proof-eyebrow { color: var(--color-purple); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .proof-credit { display: flex; align-items: center; gap: 10px; margin: 20px 0 32px; }
+  .proof-credit img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .proof-credit span { color: var(--text-muted); font-size: 14px; }
+  .proof-credit strong { color: var(--text-primary); }
+  .proof-note { background: var(--bg-surface); border: 1px solid rgba(28,20,34,0.1); border-radius: 8px; padding: 16px 20px; font-size: 14px; color: var(--text-muted); margin-bottom: 40px; }
+  .proof-draft { background: var(--bg-surface); border: 1px solid rgba(28,20,34,0.1); border-radius: 12px; padding: 40px; margin-bottom: 40px; }
+  .proof-draft h2 { margin-top: 44px; margin-bottom: 12px; scroll-margin-top: 24px; }
+  .proof-draft h2:first-of-type { margin-top: 8px; }
+  .proof-draft h3 { margin-top: 24px; margin-bottom: 8px; font-size: 17px; }
+  .proof-draft p, .proof-draft li { line-height: 1.7; }
+  .proof-back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+  .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .proof-table-wrap { overflow-x: auto; margin: 20px 0; }
+  .proof-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg-page); border-radius: 10px; overflow: hidden; }
+  .proof-table th { background: var(--bg-surface); text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid rgba(28,20,34,0.1); }
+  .proof-table td { padding: 10px 12px; border-bottom: 1px solid rgba(28,20,34,0.08); color: var(--text-primary); line-height: 1.5; vertical-align: top; }
+  .proof-table tr:last-child td { border-bottom: none; }
+  .calc { background: var(--bg-page); border: 1px solid rgba(28,20,34,0.12); border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
+  .calc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .calc label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); margin-bottom: 6px; }
+  .calc input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid rgba(28,20,34,0.2); border-radius: 6px; font: inherit; }
+  .calc-out { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+  .apx { border: 1px solid rgba(28,20,34,0.16); border-radius: 10px; margin: 10px 0; background: var(--bg-page); }
+  .apx summary { cursor: pointer; padding: 14px 18px; font-weight: 800; font-size: 15px; color: var(--text-primary); list-style-position: inside; }
+  .apx summary:focus-visible { outline: 3px solid var(--color-purple); outline-offset: 2px; }
+  .apx[open] summary { border-bottom: 1px solid rgba(28,20,34,0.12); color: var(--color-purple); }
+  .apx-body { padding: 4px 18px 18px; }
+  .apx-body h3 { margin-top: 22px; }
+  .apx-body code { font-size: 12px; word-break: break-all; }
+  .proof-toc { position: fixed; top: 140px; right: 32px; width: 200px; font-size: 13px; }
+  .proof-toc-group { margin-bottom: 20px; }
+  .proof-toc-label { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .proof-toc a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid rgba(28,20,34,0.1); color: var(--text-muted); text-decoration: none; line-height: 1.4; }
+  .proof-toc a:hover { color: var(--color-purple); border-left-color: var(--color-purple); }
+  .proof-toc a.is-active { color: var(--color-purple); border-left-color: var(--color-purple); font-weight: 700; }
+  @media (max-width: 1400px) { .proof-toc { display: none; } }
+  @media (max-width: 640px) { .proof-draft { padding: 22px 16px; } .calc-row { grid-template-columns: 1fr; } }
+  .proof-progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: rgba(28,20,34,0.08); z-index: 200; }
+  .proof-progress-bar { height: 100%; width: 0%; background: var(--color-purple); transition: width 0.1s linear; }
+</style>
+</head>
+<body class="proof-page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKSZ7DQC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="proof-progress-track"><div class="proof-progress-bar" id="proofProgressBar"></div></div>
+
+<a href="/work/raptive/" class="pitch-exit" aria-label="Back to the Raptive slides">
+  <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+</a>
+
+<nav class="proof-toc" aria-label="Section navigation">
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">The plan</p>
+    <a href="#findings">What your DNS shows</a>
+    <a href="#setup">The setup on Apollo</a>
+    <a href="#migration">The migration</a>
+    <a href="#monitoring">Weekly monitoring</a>
+    <a href="#scale">Adding reps and volume</a>
+  </div>
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">Work I've shipped</p>
+    <a href="#shipped">Where I've done this</a>
+  </div>
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">Detail</p>
+    <a href="#appendix">Appendix</a>
+  </div>
+</nav>
+
+<div class="container proof-wrap">
+  <a class="proof-back" href="/work/raptive/">&larr; Back to the slides</a>
+
+  <p class="proof-eyebrow">A sending plan for Raptive</p>
+  <h1>What your cold email setup looks like from the outside, and how I'd move it onto Apollo</h1>
+
+  <div class="proof-credit">
+    <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+    <span><strong>James Praise</strong> &middot; Outbound and email operations</span>
+  </div>
+
+  <p class="proof-note">Your <a href="https://community.clay.com/x/share-jobs/msg_5mnKgeZqgfbp/looking-for-a-cold-email-deliverability-expert-for" target="_blank" rel="noopener">post in the Clay community</a> asks for a review of the current setup, a clean move to Apollo, a setup that can grow, and ongoing monitoring. I started the review with what anyone can see: the public DNS records of your sending domains, read on 9 December 2026. I can't see your mailboxes, Mailgun or Salesloft, so each finding ends with the check that would confirm it.</p>
+
+  <div class="proof-draft">
+    <p class="section-label">The plan</p>
+
+    <h2 id="findings">What your public DNS shows</h2>
+    <p>I found seven domains that look like your cousin domains. <a href="http://joinraptive.com" target="_blank" rel="noopener">joinraptive.com</a> and <a href="http://heyraptive.com" target="_blank" rel="noopener">heyraptive.com</a> both redirect to raptive.com, and all seven sit on the same web hosting. They fall into two groups, and the groups are set up differently.</p>
+
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>Group</th><th>Domains</th><th>How mail leaves</th><th>Reports go to</th></tr>
+        <tr><td>A</td><td>joinraptive.com, meetraptive.com</td><td>SPF lists Google, Mailgun and one dedicated IP, 159.135.224.254</td><td>Mailgun, OnDMARC and Postmark</td></tr>
+        <tr><td>B</td><td>tryraptive.com, raptivecreators.com, goraptive.com, heyraptive.com, raptivegrowth.com</td><td>SPF lists Google only, though each also has a Mailgun signing key</td><td>Warmy and Postmark</td></tr>
+      </table>
+    </div>
+
+    <p>The good news first. All seven publish DMARC (the policy that tells inboxes what to do with mail that fails authentication) at its strictest setting, p=reject. That protects the domains from being spoofed, and it is more than many outbound teams set up.</p>
+
+    <h3>Finding 1: one IP carries the Mailgun domains' reputation</h3>
+    <p>The two Group A domains send through the same <a href="https://dns.google/resolve?name=joinraptive.com&amp;type=TXT" target="_blank" rel="noopener">dedicated Mailgun IP</a>. Gmail and Outlook judge that IP as well as each domain, so one rep's bad list can pull down the IP every Group A mailbox shares. At 6 to 8 reps sending about 40 emails a day, the whole team sends 240 to 320 a day. That is a small, uneven stream for one IP to build a reputation on.</p>
+
+    <h3>Finding 2: Group B may be passing DMARC on one check, not two</h3>
+    <p>The Group B domains carry a Mailgun signing key and a Mailgun link-tracking address, but their <a href="https://dns.google/resolve?name=heyraptive.com&amp;type=TXT" target="_blank" rel="noopener">SPF record</a> lists only Google. If these mailboxes relay through Mailgun the way your post describes, SPF can't pass for them, and DMARC rests on the DKIM signature alone. Under p=reject, anything that breaks that signature turns into a rejection. One test email from a Group B mailbox, with its headers read, settles it.</p>
+
+    <h3>Finding 3: two warmup and reporting setups</h3>
+    <p>Group A reports to Mailgun and OnDMARC. Group B reports to Warmy, so I assume Warmy warms those mailboxes. Two groups built two ways means two places to look when placement drops. The move to Apollo is the moment to put every domain on one standard.</p>
+
+    <p>One more, outside cold email. <a href="https://dns.google/resolve?name=_dmarc.raptive.com&amp;type=TXT" target="_blank" rel="noopener">raptive.com's own DMARC</a> is set to p=none. That setting only monitors. Someone can send mail that claims to be from raptive.com and inboxes won't reject it. Your IT team may already have a plan for this, but it is worth a ticket.</p>
+
+    <h2 id="setup">The sending setup I'd build on Apollo</h2>
+    <p>I would keep what works: the separate Google Workspace, one cousin domain per rep, and p=reject everywhere. I would send cold email straight from Google, with no Mailgun relay and no dedicated IP. Each mailbox then builds its own reputation, a problem stays inside one domain, and there is one less system to keep in step with Apollo. Five of your seven domains already list only Google in SPF, so the move is half done.</p>
+    <p>Before deciding, I'd test it. In week one I would pull 30 days of <a href="https://support.google.com/mail/answer/9981691" target="_blank" rel="noopener">Google Postmaster Tools</a> data for every domain and the IP, and run the same placement test from a Group A and a Group B mailbox. If the Mailgun IP shows high, steady reputation and Group A lands in the inbox more often, the relay stays and Group B gets fixed to match. The decision rests on your data.</p>
+    <p>Each rep would get two mailboxes on their domain, sending about 20 emails a day each. That carries today's 40 a day per rep and leaves room to reach 60 without a new domain. Every mailbox connects to Apollo directly. Apollo's own <a href="https://knowledge.apollo.io/hc/en-us/articles/4409225311885-Email-Deliverability-Best-Practices" target="_blank" rel="noopener">deliverability guide</a> recommends warming each inbox before you scale and keeping cold email off your primary domain, which your cousin domains already do.</p>
+    <p>For content, I'd keep the first email plain text, with open tracking off and no links until someone replies. Tracking pixels and rewritten links are the first thing spam filters notice on a new domain.</p>
+
+    <h2 id="migration">The migration, week by week</h2>
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>When</th><th>What happens</th><th>Done when</th></tr>
+        <tr><td>Week 1</td><td>Audit: Postmaster Tools for each domain and the IP, Mailgun bounce and complaint logs, headers from both groups, and the Salesloft sequences still running</td><td>A one-page read of each domain's health and the relay decision</td></tr>
+        <tr><td>Week 1</td><td>Build: second mailbox per rep, SPF fixed to match the decision, Apollo connected to every mailbox, tracking settings set</td><td>Every mailbox passes SPF, DKIM and DMARC on a test send</td></tr>
+        <tr><td>Weeks 2 to 4</td><td>Warm the new mailboxes. Salesloft finishes the sequences already in flight, and new prospects start in Apollo at low volume</td><td>No prospect gets two sequences, and nothing in flight is cut off</td></tr>
+        <tr><td>Weeks 4 to 5</td><td>Ramp Apollo to full volume, then turn Salesloft sending off</td><td>Bounces under 2%, test emails landing in Gmail and Outlook inboxes, Postmaster spam rate under 0.1%</td></tr>
+      </table>
+    </div>
+    <p>Running both tools side by side for three weeks costs a little overlap. It means no rep loses a week of sends, and a problem with the new setup shows up while the old one is still working.</p>
+
+    <h2 id="monitoring">What I'd check every week</h2>
+    <p>Every week I would check delivery before anything else. Replies only mean something once the mail is landing. For each domain and mailbox I'd read the bounce rate, the Postmaster Tools spam rate and reputation, a placement test across Gmail and Outlook, and the main blocklists. Google asks senders to keep their spam rate <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">below 0.1% and never reach 0.3%</a>.</p>
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>Signal</th><th>Line I'd hold</th><th>What happens if it's crossed</th></tr>
+        <tr><td>Bounce rate per mailbox</td><td>Under 2%</td><td>Pause the mailbox and check the list that fed it</td></tr>
+        <tr><td>Spam rate in Postmaster Tools</td><td>Under 0.1%</td><td>Cut that domain's volume by half and review the copy</td></tr>
+        <tr><td>Placement test</td><td>Inbox at both Gmail and Outlook</td><td>Rest the mailbox for a week on warmup only</td></tr>
+        <tr><td>Blocklists</td><td>Not listed</td><td>Stop sending from it, find the cause, request removal</td></tr>
+        <tr><td>Reply rate by mailbox</td><td>No mailbox far below the team's average</td><td>Run a placement test on that mailbox first</td></tr>
+      </table>
+    </div>
+    <p>The output is one short weekly note: what is healthy, what was paused and why, and what changed. When something slips mid-week, it gets fixed that day and the note says how.</p>
+
+    <h2 id="scale">Adding reps and volume</h2>
+    <p>Growth becomes a routine step. A new rep gets a new cousin domain, two mailboxes, the same DNS records and two to three weeks of warmup before their first sequence. More volume for an existing rep means a third mailbox, not more emails through the two they have. The calculator below shows the mailboxes a plan needs at a cap of 20 or 30 a day.</p>
+
+    <div class="calc" id="calc">
+      <div class="calc-row">
+        <div><label for="cReps">Reps</label><input id="cReps" type="number" min="1" value="8" /></div>
+        <div><label for="cDaily">Emails a day per rep</label><input id="cDaily" type="number" min="1" value="40" /></div>
+        <div><label for="cCap">Cap per mailbox a day</label><input id="cCap" type="number" min="5" value="20" /></div>
+      </div>
+      <p class="calc-out" id="calcOut"></p>
+    </div>
+  </div>
+
+  <div class="proof-draft">
+    <p class="section-label">Work I've shipped</p>
+    <h2 id="shipped">Where I've done this before</h2>
+    <p>At FunnelEnvy, I ran cold outbound for five client accounts at once. Each client sent about 9,000 emails a month from dedicated inboxes on secondary domains, warmed and capped at 30 a day, with tracking off. Every week I checked delivery first: bounces under 2%, test emails landing in the inbox, and failing groups paused. Each client averaged 102 replies and $151,962 in new pipeline a month. <a href="/work/funnelenvy-outbound/">See the program &rarr;</a></p>
+    <p>At Reform, I moved the email program from Userlist to Brevo. That meant setting up SPF, DKIM and DMARC, and cleaning the list from 10,104 to 7,808 contacts before the first send. Bounce rates fell 18% after the move. <a href="/work/reform/">Reform case study &rarr;</a></p>
+    <p>I also built my own prospect and outbound engine, which has sent more than 6,700 cold emails across 14 campaigns through Smartlead. <a href="/work/prospect-outbound-engine/">See the engine &rarr;</a></p>
+  </div>
+
+  <div class="proof-draft">
+    <p class="section-label">Detail</p>
+    <h2 id="appendix">Appendix</h2>
+
+    <details class="apx" id="apx-records"><summary>The DNS records behind the findings</summary>
+      <div class="apx-body">
+        <p>Read through Google's public DNS on 9 December 2026. Each link opens the live record.</p>
+        <h3>Group A</h3>
+        <p><a href="https://dns.google/resolve?name=joinraptive.com&amp;type=TXT" target="_blank" rel="noopener">joinraptive.com SPF</a>: <code>v=spf1 ip4:159.135.224.254 include:mailgun.org include:_spf.google.com ~all</code>. meetraptive.com is the same. <a href="https://dns.google/resolve?name=joinraptive.com&amp;type=MX" target="_blank" rel="noopener">Mail servers</a>: Google, plus Mailgun's inbound servers. <a href="https://dns.google/resolve?name=254.224.135.159.in-addr.arpa&amp;type=PTR" target="_blank" rel="noopener">The IP's reverse name</a> is in Mailgun's US East sending pool. <a href="https://dns.google/resolve?name=_dmarc.joinraptive.com&amp;type=TXT" target="_blank" rel="noopener">DMARC</a>: p=reject, reports to Mailgun, OnDMARC and Postmark.</p>
+        <h3>Group B</h3>
+        <p><a href="https://dns.google/resolve?name=heyraptive.com&amp;type=TXT" target="_blank" rel="noopener">heyraptive.com SPF</a>: <code>v=spf1 include:_spf.google.com ~all</code>. The other four are the same. Each has a Google DKIM key and a second key under a Mailgun-style name (mx, smtp, mailo or k1), and an email subdomain pointing to Mailgun's link tracking. <a href="https://dns.google/resolve?name=_dmarc.heyraptive.com&amp;type=TXT" target="_blank" rel="noopener">DMARC</a>: p=reject, reports to Warmy and Postmark.</p>
+        <h3>Blocklists</h3>
+        <p>On 9 December, 159.135.224.254 was not listed on Barracuda, SpamCop, SORBS or PSBL. I'd add Spamhaus through a direct query, because it doesn't answer public DNS resolvers reliably.</p>
+      </div>
+    </details>
+
+    <details class="apx" id="apx-volume"><summary>The volume arithmetic</summary>
+      <div class="apx-body">
+        <p>6 to 8 reps &times; 40 emails a day = 240 to 320 emails a day. Over about 21 sending days, that is 5,040 to 6,720 a month.</p>
+        <p>At 2 mailboxes per rep and 20 emails each, 8 reps need 16 mailboxes. At 60 emails a day per rep, the same 16 mailboxes run at 30 each, the cap I used at FunnelEnvy.</p>
+        <p>The team is far below Google's <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">bulk sender line</a> of close to 5,000 messages a day to personal Gmail accounts, so the main limits that apply are reputation and spam rate, not the bulk sender rules.</p>
+      </div>
+    </details>
+
+    <details class="apx" id="apx-sources"><summary>Sources</summary>
+      <div class="apx-body">
+        <p>Your post: <a href="https://community.clay.com/x/share-jobs/msg_5mnKgeZqgfbp/looking-for-a-cold-email-deliverability-expert-for" target="_blank" rel="noopener">Clay community, 1 December 2026</a>. Google: <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">email sender guidelines</a>, <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">sender guidelines FAQ</a>, <a href="https://support.google.com/mail/answer/9981691" target="_blank" rel="noopener">Postmaster Tools</a>. Apollo: <a href="https://knowledge.apollo.io/hc/en-us/articles/4409225311885-Email-Deliverability-Best-Practices" target="_blank" rel="noopener">Email Deliverability Best Practices</a>. DNS: the record links above. All checked on 9 December 2026.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="button-row" style="margin-top: 40px;">
+    <a href="/work/raptive/" class="button button-primary">Back to the slides</a>
+    <a href="/work/raptive/files/james-praise-resume.pdf" target="_blank" class="button button-secondary">My Resume</a>
+  </div>
+</div>
+
+<script src="/script.js?v=11"></script>
+<script>
+(function () {
+  var bar = document.getElementById('proofProgressBar');
+  function updateProgress() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.proof-toc a'));
+  var sections = tocLinks.map(function (a) {
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+  function updateActiveToc() {
+    var current = null;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.getBoundingClientRect().top <= 140) current = i;
+    });
+    tocLinks.forEach(function (a, i) {
+      a.classList.toggle('is-active', i === current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveToc, { passive: true });
+  updateActiveToc();
+
+  function openFromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  function calc() {
+    var reps = Math.max(1, +document.getElementById('cReps').value || 1);
+    var daily = Math.max(1, +document.getElementById('cDaily').value || 1);
+    var cap = Math.max(5, +document.getElementById('cCap').value || 20);
+    var total = reps * daily;
+    var perRep = Math.ceil(daily / cap);
+    var boxes = perRep * reps;
+    document.getElementById('calcOut').innerHTML =
+      '<strong>' + total.toLocaleString() + '</strong> emails a day across the team, about <strong>' +
+      (total * 21).toLocaleString() + '</strong> a month. Each rep needs <strong>' + perRep +
+      '</strong> mailbox' + (perRep === 1 ? '' : 'es') + ', so the team needs <strong>' + boxes +
+      '</strong>, warmed before they send.';
+  }
+  ['cReps', 'cDaily', 'cCap'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

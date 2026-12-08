@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WKSZ7DQC');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hello Raptive | James Praise</title>
+<meta name="description" content="James Praise's review of Raptive's cold email sending setup and his plan for moving it onto Apollo." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Hello Raptive | James Praise" />
+<meta property="og:description" content="James Praise's review of Raptive's cold email sending setup and his plan for moving it onto Apollo." />
+<meta property="og:url" content="https://jamespraise.xyz/work/raptive/" />
+<meta property="og:image" content="https://jamespraise.xyz/assets/images/og/work/raptive.jpg?v=20261024" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hello Raptive | James Praise" />
+<meta name="twitter:description" content="James Praise's review of Raptive's cold email sending setup and his plan for moving it onto Apollo." />
+<meta name="twitter:image" content="https://jamespraise.xyz/assets/images/og/work/raptive.jpg?v=20261024" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://jamespraise.xyz/work/raptive/" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=23" />
+<style>
+  .pitch-progress-dot { padding: 0; border: 0; flex: none; box-sizing: border-box; }
+  @media (max-width: 640px) {
+    .pitch-slide { padding-bottom: 96px; }
+    .pitch-deck::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 76px; background: linear-gradient(to bottom, transparent, var(--color-black) 38%); z-index: 105; pointer-events: none; }
+    .pitch-nav-arrow { top: auto; bottom: 14px; transform: none; width: 36px; height: 36px; }
+    .pitch-progress { bottom: 28px; gap: 10px; }
+    .pitch-progress-dot { width: 8px; height: 8px; }
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKSZ7DQC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<a href="/work/" class="pitch-exit" aria-label="Back to James's work">
+  <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+</a>
+
+<div class="pitch-deck">
+
+  <section class="pitch-slide is-active">
+    <div class="pitch-slide-inner">
+      <p class="pitch-eyebrow">Hello Raptive</p>
+      <h1>How I'd move your cold email onto Apollo without losing the inbox.</h1>
+      <p>You asked for someone to review your sending setup, run a clean move to Apollo and keep it healthy as you grow. I started with what your public DNS records show, and wrote the setup and migration plan I'd run.</p>
+      <div class="pitch-credit">
+        <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+        <span><strong>James Praise</strong> &middot; Outbound and email operations</span>
+      </div>
+      <div class="pitch-stats">
+        <div class="pitch-stat"><strong>7</strong><span>cousin domains I found, all with DMARC at its strictest setting</span></div>
+        <div class="pitch-stat"><strong>2</strong><span>different setups across them, one through Mailgun and one listing only Google</span></div>
+        <div class="pitch-stat"><strong>320</strong><span>emails a day at most from 8 reps, so each mailbox's reputation matters more than any bulk rule</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pitch-slide">
+    <div class="pitch-slide-inner">
+      <h2>What Your DNS Shows</h2>
+      <p><a href="/work/raptive/proof/#findings">Read the full review &rarr;</a></p>
+      <p>Your seven cousin domains all publish DMARC at p=reject, which protects them from spoofing. They are built two ways. Two send through one dedicated Mailgun IP, so one rep's bad list can hurt every mailbox on it. The other five list only Google in their SPF record but carry Mailgun signing keys, so if they relay through Mailgun, DMARC rests on one check instead of two.</p>
+      <p>Each group also reports to a different tool, Warmy for one and OnDMARC for the other. One test email with its headers read confirms which path each group takes.</p>
+    </div>
+  </section>
+
+  <section class="pitch-slide">
+    <div class="pitch-slide-inner">
+      <h2>The Setup I'd Build on Apollo</h2>
+      <p><a href="/work/raptive/proof/#setup">See the setup &rarr;</a></p>
+      <p>I'd keep the dedicated Google Workspace and one domain per rep. I'd send straight from Google, so each mailbox builds its own reputation and a problem stays inside one domain. Five of your domains are already set up that way.</p>
+      <p>Each rep gets two mailboxes at about 20 emails a day. That carries today's 40 a day per rep with room for 60. I'd decide the Mailgun question with 30 days of Postmaster Tools data and a placement test before changing anything.</p>
+    </div>
+  </section>
+
+  <section class="pitch-slide">
+    <div class="pitch-slide-inner">
+      <h2>The Migration and the Weekly Check</h2>
+      <p><a href="/work/raptive/proof/#migration">See the week-by-week plan &rarr;</a></p>
+      <p>Week one is the audit and the build. For the next three weeks, Salesloft finishes the sequences already running while new mailboxes warm and new prospects start in Apollo at low volume. Apollo takes full volume once bounces sit under 2%, test emails land in the inbox at Gmail and Outlook, and the spam rate stays under Google's 0.1% line.</p>
+      <p>After that, I check delivery every week before replies: bounces, spam rate, placement and blocklists, mailbox by mailbox. A mailbox that crosses a line gets paused the same day.</p>
+    </div>
+  </section>
+
+  <section class="pitch-slide">
+    <div class="pitch-slide-inner">
+      <h2>The Proof</h2>
+      <p>The review and the plan for Raptive are on one page, with every record and source linked. <a href="/work/raptive/proof/">Read the plan &rarr;</a></p>
+      <p>At FunnelEnvy, I ran cold outbound for five client accounts at once, about 9,000 emails a month each, from warmed inboxes on secondary domains capped at 30 a day. I checked delivery first every week, and each client averaged 102 replies a month. <a href="/work/funnelenvy-outbound/">See the program &rarr;</a></p>
+      <p>At <a href="/work/reform/">Reform</a>, I moved the email program to Brevo, set up SPF, DKIM and DMARC, cleaned the list, and bounces fell 18%. I also run my own <a href="/work/prospect-outbound-engine/">outbound engine</a>, which has sent more than 6,700 cold emails.</p>
+    </div>
+  </section>
+
+  <section class="pitch-slide">
+    <div class="pitch-slide-inner">
+      <h2>Let's talk about Raptive.</h2>
+      <p>I'd like to test this plan against what you and your team already know.</p>
+      <div class="button-row">
+        <a href="mailto:jamesspraise@gmail.com?subject=Cold%20Email%20Deliverability%20Expert%20-%20James%20Praise" class="button button-primary">Let's Talk</a>
+        <a href="/work/raptive/files/james-praise-resume.pdf" target="_blank" class="button button-secondary">My Resume</a>
+        <a href="/work/raptive/files/james-praise-cover-letter.pdf" target="_blank" class="button button-secondary">My Cover Letter</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/script.js?v=11"></script>
+</body>
+</html>
