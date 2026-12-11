@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WKSZ7DQC');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grass Blog Pipeline Plan | James Praise</title>
+<meta name="description" content="James Praise's audit of the Grass blog at grass.io/learn and the content pipeline he would build to run each cycle in about two hours." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Grass Blog Pipeline Plan | James Praise" />
+<meta property="og:description" content="James Praise's audit of the Grass blog at grass.io/learn and the content pipeline he would build to run each cycle in about two hours." />
+<meta property="og:url" content="https://jamespraise.xyz/work/wynd-labs/proof/" />
+<meta property="og:image" content="https://jamespraise.xyz/assets/images/og/work/wynd-labs-proof.jpg?v=20261024" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Grass Blog Pipeline Plan | James Praise" />
+<meta name="twitter:description" content="James Praise's audit of the Grass blog at grass.io/learn and the content pipeline he would build to run each cycle in about two hours." />
+<meta name="twitter:image" content="https://jamespraise.xyz/assets/images/og/work/wynd-labs-proof.jpg?v=20261024" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://jamespraise.xyz/work/wynd-labs/proof/" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=23" />
+<style>
+  .proof-wrap { max-width: 760px; margin: 0 auto; padding: 100px 16px 80px; }
+  .proof-eyebrow { color: var(--color-purple); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .proof-credit { display: flex; align-items: center; gap: 10px; margin: 20px 0 32px; }
+  .proof-credit img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .proof-credit span { color: var(--text-muted); font-size: 14px; }
+  .proof-credit strong { color: var(--text-primary); }
+  .proof-note { background: var(--bg-surface); border: 1px solid rgba(28,20,34,0.1); border-radius: 8px; padding: 16px 20px; font-size: 14px; color: var(--text-muted); margin-bottom: 40px; }
+  .proof-draft { background: var(--bg-surface); border: 1px solid rgba(28,20,34,0.1); border-radius: 12px; padding: 40px; margin-bottom: 40px; }
+  .proof-draft h2 { margin-top: 44px; margin-bottom: 12px; scroll-margin-top: 24px; }
+  .proof-draft h2:first-of-type { margin-top: 8px; }
+  .proof-draft h3 { margin-top: 24px; margin-bottom: 8px; font-size: 17px; scroll-margin-top: 24px; }
+  .proof-draft p, .proof-draft li { line-height: 1.7; }
+  .proof-back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+  .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .proof-table-wrap { overflow-x: auto; margin: 20px 0; }
+  .proof-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg-page); border-radius: 10px; overflow: hidden; }
+  .proof-table th { background: var(--bg-surface); text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid rgba(28,20,34,0.1); }
+  .proof-table td { padding: 10px 12px; border-bottom: 1px solid rgba(28,20,34,0.08); color: var(--text-primary); line-height: 1.5; vertical-align: top; }
+  .proof-table tr:last-child td { border-bottom: none; }
+  .draft-card { background: var(--bg-page); border: 1px solid rgba(28,20,34,0.14); border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+  .draft-card .draft-label { font-size: 12px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .draft-card p { margin: 0 0 10px; }
+  .draft-card p:last-child { margin-bottom: 0; }
+  .check-list { list-style: none; padding-left: 0; }
+  .check-list li { padding-left: 26px; position: relative; }
+  .check-list li::before { content: "\2713"; position: absolute; left: 4px; color: var(--color-purple); font-weight: 800; }
+  .apx { border: 1px solid rgba(28,20,34,0.16); border-radius: 10px; margin: 10px 0; background: var(--bg-page); }
+  .apx summary { cursor: pointer; padding: 14px 18px; font-weight: 800; font-size: 15px; color: var(--text-primary); list-style-position: inside; }
+  .apx summary:focus-visible { outline: 3px solid var(--color-purple); outline-offset: 2px; }
+  .apx[open] summary { border-bottom: 1px solid rgba(28,20,34,0.12); color: var(--color-purple); }
+  .apx-body { padding: 4px 18px 18px; }
+  .apx-body h3 { margin-top: 22px; }
+  .proof-toc { position: fixed; top: 140px; right: 32px; width: 200px; font-size: 13px; }
+  .proof-toc-group { margin-bottom: 20px; }
+  .proof-toc-label { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .proof-toc a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid rgba(28,20,34,0.1); color: var(--text-muted); text-decoration: none; line-height: 1.4; }
+  .proof-toc a:hover { color: var(--color-purple); border-left-color: var(--color-purple); }
+  .proof-toc a.is-active { color: var(--color-purple); border-left-color: var(--color-purple); font-weight: 700; }
+  @media (max-width: 1400px) { .proof-toc { display: none; } }
+  @media (max-width: 640px) { .proof-draft { padding: 22px 16px; } }
+  .proof-progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: rgba(28,20,34,0.08); z-index: 200; }
+  .proof-progress-bar { height: 100%; width: 0%; background: var(--color-purple); transition: width 0.1s linear; }
+</style>
+</head>
+<body class="proof-page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKSZ7DQC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="proof-progress-track"><div class="proof-progress-bar" id="proofProgressBar"></div></div>
+
+<a href="/work/wynd-labs/" class="pitch-exit" aria-label="Back to the Wynd Labs slides">
+  <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+</a>
+
+<nav class="proof-toc" aria-label="Section navigation">
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">What I found</p>
+    <a href="#record">The publishing record</a>
+    <a href="#overlap">Posts that overlap</a>
+    <a href="#distribution">Where posts get shared</a>
+  </div>
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">The plan</p>
+    <a href="#baseline">The baseline</a>
+    <a href="#pipeline">The pipeline</a>
+    <a href="#voice">Voice and claims rules</a>
+    <a href="#example">A worked example</a>
+    <a href="#collateral">Collateral</a>
+    <a href="#plan">Four weeks and the handoff</a>
+  </div>
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">Work I've shipped</p>
+    <a href="#shipped">Systems I run today</a>
+  </div>
+  <div class="proof-toc-group">
+    <p class="proof-toc-label">Detail</p>
+    <a href="#appendix">Appendix</a>
+  </div>
+</nav>
+
+<div class="container proof-wrap">
+  <a class="proof-back" href="/work/wynd-labs/">&larr; Back to the slides</a>
+
+  <p class="proof-eyebrow">A content pipeline for Grass</p>
+  <h1>What the Grass blog shows from the outside, and the pipeline I'd build to run each cycle in about two hours</h1>
+
+  <div class="proof-credit">
+    <img src="/assets/images/james-headshot.jpeg" alt="James Praise" />
+    <span><strong>James Praise</strong> &middot; Marketing automation and content systems</span>
+  </div>
+
+  <p class="proof-note">Your <a href="https://jobs.ashbyhq.com/wynd-labs/7e121c07-6958-489e-8bae-9ba23937a530" target="_blank" rel="noopener">posting</a> says one cycle of content and community work takes about 10 hours, and the goal is about 2. Before guessing where the hours go, I read what anyone can see: every post on <a href="https://www.grass.io/learn/" target="_blank" rel="noopener">grass.io/learn</a>, its publish date and page markup, and what the Grass account shares on X. I read all of it on 11 December 2026. I can't see your CMS, calendar or community channels, so each finding ends with what the first week would check.</p>
+
+  <div class="proof-draft">
+    <p class="section-label">What I found</p>
+
+    <h2 id="record">The publishing record</h2>
+    <p>The blog holds 44 posts. Twenty-nine of them are dated between 18 August and 14 October 2026, about three and a half a week for eight weeks. Before that run there are three posts from July 2026 and six from May and June 2025, and six posts carry no date. Nothing is dated after <a href="https://www.grass.io/learn/where-does-ai-training-data-come-from/" target="_blank" rel="noopener">14 October</a>.</p>
+
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>Period</th><th>Posts</th><th>With FAQ markup</th></tr>
+        <tr><td>18 August to 14 October 2026</td><td>29</td><td>23</td></tr>
+        <tr><td>July 2026</td><td>3</td><td>0</td></tr>
+        <tr><td>May and June 2025</td><td>6</td><td>0</td></tr>
+        <tr><td>No date in the page data</td><td>6</td><td>0</td></tr>
+        <tr><td>Since 14 October</td><td>0</td><td>&nbsp;</td></tr>
+      </table>
+    </div>
+
+    <p>The August to October posts follow one template closely. Each opens with "The short answer:", uses headings written as the questions people search, closes with "Key takeaways" and "Further reading", and ends on the same call to action, <a href="https://www.grass.io/learn/where-does-ai-training-data-come-from/" target="_blank" rel="noopener">"Ready to put your unused bandwidth to work?"</a>. Twenty-three of the 29 carry FAQ markup, the code that tells Google and AI answer tools which questions a page answers. The privacy wording repeats too, close to word for word: Grass "does not access the information on your computer, your browsing history, or your private files."</p>
+    <p>A team that holds a template that tightly has already decided what a good post looks like. That points the automation at the work around the writing, not the writing itself. The first week's baseline would confirm it.</p>
+
+    <h2 id="overlap">Posts that answer the same question</h2>
+    <p>Some posts in the run answer nearly the same question a few weeks apart:</p>
+    <ul>
+      <li><a href="https://www.grass.io/learn/a-lower-effort-way-to-get-rewarded-for-unused-internet-than-surveys/" target="_blank" rel="noopener">A Lower-Effort Way to Get Rewarded for Unused Internet Than Surveys</a> (29 September) and <a href="https://www.grass.io/learn/bandwidth-sharing-vs-surveys-which-is-the-lower-effort-way-to-get-rewarded/" target="_blank" rel="noopener">Bandwidth Sharing vs. Surveys</a> (6 October).</li>
+      <li><a href="https://www.grass.io/learn/getting-rewarded-for-being-online-explained-simply/" target="_blank" rel="noopener">Getting Rewarded for Being Online, Explained Simply</a> (27 August), <a href="https://www.grass.io/learn/how-can-you-get-rewarded-for-the-internet-you-don-t-use/" target="_blank" rel="noopener">How Can You Get Rewarded for the Internet You Don't Use?</a> (31 August) and <a href="https://www.grass.io/learn/what-s-the-easiest-way-to-earn-from-my-home-internet/" target="_blank" rel="noopener">The easiest way to earn from home internet</a> (5 October).</li>
+    </ul>
+    <p>Pages this close split the same search traffic between them, and each one costs a full cycle to make. A topic step that reads the existing library before anything gets briefed turns the next idea into an update of the stronger page instead.</p>
+
+    <h2 id="distribution">Where posts get shared</h2>
+    <p>I searched X for posts from @grass that link to a /learn article. The search returns <a href="https://x.com/search?q=from%3Agrass%20grass.io%2Flearn&amp;f=live" target="_blank" rel="noopener">one post, from 2 July 2025</a>. Since mid-August the account has posted about a dozen times, mostly announcements and reposts. The two long company pieces from the run, <a href="https://www.grass.io/learn/abundant-intelligence/" target="_blank" rel="noopener">Abundant Intelligence</a> and <a href="https://www.grass.io/learn/how-grass-is-structured-and-where-value-flows/" target="_blank" rel="noopener">How Grass is Structured</a>, also ran as X Articles. I found none of the other 27 posts shared from the account.</p>
+    <p>They may go out in Discord or Telegram, which I can't see from outside. On X, though, a post is written, checked and published, and then the work ends. Distribution is the step your posting names last, and from the outside it looks like the step that gets skipped when time runs short.</p>
+  </div>
+
+  <div class="proof-draft">
+    <p class="section-label">The plan</p>
+
+    <h2 id="baseline">The baseline comes first</h2>
+    <p>In week one I'd sit with whoever takes a post from idea to published and time each step. The table below is the shape I'd fill in. The times come from your team, not from me.</p>
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>Step</th><th>Today</th><th>After</th><th>Who decides</th></tr>
+        <tr><td>Pick the topic and check it isn't covered</td><td>Timed in week 1</td><td>Shortlist ready, with overlaps flagged</td><td>Editor picks</td></tr>
+        <tr><td>Research, sources and brief</td><td>Timed in week 1</td><td>Drafted from search data and your docs</td><td>Editor adjusts</td></tr>
+        <tr><td>First draft in the house template</td><td>Timed in week 1</td><td>Drafted with voice rules</td><td>Editor edits</td></tr>
+        <tr><td>Fact, link and claims check</td><td>Timed in week 1</td><td>Run automatically, failures flagged</td><td>Editor clears flags</td></tr>
+        <tr><td>Title, description, FAQ markup</td><td>Timed in week 1</td><td>Generated and validated</td><td>None needed</td></tr>
+        <tr><td>Format and publish in the CMS</td><td>Timed in week 1</td><td>Saved as a draft, published on approval</td><td>One approval</td></tr>
+        <tr><td>X, LinkedIn and community posts</td><td>Timed in week 1</td><td>Drafted and queued with the post</td><td>Same approval</td></tr>
+      </table>
+    </div>
+    <p>The two hours that remain go to picking the topic, editing the draft, clearing anything flagged and approving the post with its social copy. That is the judgment your posting wants to keep human.</p>
+
+    <h2 id="pipeline">The pipeline</h2>
+    <!-- smap:wynd-pipeline -->
+<div class="smap-wrap" data-smap="wynd-pipeline" data-theme="light">
+<style>
+.smap-wrap[data-smap="wynd-pipeline"] { --sm-ink:#100a16; --sm-text:rgba(28,20,34,0.72); --sm-line:rgba(28,20,34,0.45); --sm-accent:#100a16; --sm-loop:#7184f1; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-d { width:100%; height:auto; display:block; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-d text { font-family:inherit; }
+.smap-wrap[data-smap="wynd-pipeline"] .st { fill:#ffffff; stroke:rgba(28,20,34,0.22); stroke-width:1.1; }
+.smap-wrap[data-smap="wynd-pipeline"] .sr { fill:#FBF3C6; stroke:#100a16; stroke-width:1.2; }
+.smap-wrap[data-smap="wynd-pipeline"] .dc { fill:rgba(113,132,241,0.12); stroke:#7184f1; stroke-width:1.2; }
+.smap-wrap[data-smap="wynd-pipeline"] .br { fill:rgba(113,241,158,0.16); stroke:#3aa866; stroke-width:1.1; }
+.smap-wrap[data-smap="wynd-pipeline"] rect.ot { fill:#ffffff; stroke:rgba(28,20,34,0.18); stroke-width:1; }
+.smap-wrap[data-smap="wynd-pipeline"] .ex { fill:none; stroke:rgba(28,20,34,0.4); stroke-width:1; stroke-dasharray:4 3; }
+.smap-wrap[data-smap="wynd-pipeline"] .t { fill:var(--sm-text); font-size:11.5px; }
+.smap-wrap[data-smap="wynd-pipeline"] .h { fill:var(--sm-ink); font-weight:700; font-size:12.5px; }
+.smap-wrap[data-smap="wynd-pipeline"] .dt { fill:#2b2f6b; font-size:11.5px; font-weight:700; }
+.smap-wrap[data-smap="wynd-pipeline"] .et { fill:var(--sm-text); font-size:11px; }
+.smap-wrap[data-smap="wynd-pipeline"] .pt { fill:#14532d; font-size:11.5px; font-weight:600; }
+.smap-wrap[data-smap="wynd-pipeline"] text.ot { fill:var(--sm-text); font-size:11px; }
+.smap-wrap[data-smap="wynd-pipeline"] .lb { fill:var(--sm-text); font-size:10.5px; }
+.smap-wrap[data-smap="wynd-pipeline"] .sg { fill:var(--sm-accent); font-size:11px; font-weight:700; letter-spacing:.12em; }
+.smap-wrap[data-smap="wynd-pipeline"] .lg { fill:var(--sm-loop); font-size:12px; }
+.smap-wrap[data-smap="wynd-pipeline"] .kt { fill:var(--sm-text); font-size:11px; }
+.smap-wrap[data-smap="wynd-pipeline"] .ln { stroke:var(--sm-line); stroke-width:1.3; fill:none; }
+.smap-wrap[data-smap="wynd-pipeline"] .lp { stroke:var(--sm-loop); stroke-width:1.4; fill:none; stroke-dasharray:6 5; }
+.smap-wrap[data-smap="wynd-pipeline"] .mk { fill:var(--sm-line); }
+.smap-wrap[data-smap="wynd-pipeline"] .mkg { fill:var(--sm-loop); }
+.smap-wrap[data-smap="wynd-pipeline"] .hot { fill:transparent; stroke:none; cursor:pointer; }
+.smap-wrap[data-smap="wynd-pipeline"] .hot:hover { fill:rgba(241,222,113,0.25); stroke:var(--sm-accent); stroke-width:1.5; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m { display:none; color:var(--sm-ink); }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m-row { margin:0 0 18px; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m-label { font-size:12px; font-weight:700; letter-spacing:.12em; margin:0 0 8px; color:var(--sm-accent); }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m ol, .smap-wrap[data-smap="wynd-pipeline"] .smap-m ul { list-style:none; margin:0; padding:0; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li { position:relative; background:#ffffff; border:1px solid rgba(28,20,34,0.22); border-radius:10px; padding:10px 12px; margin:0 0 18px; font-size:14px; line-height:1.45; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m ol > li:not(:last-child)::after { content:"\2193"; position:absolute; left:50%; bottom:-18px; transform:translateX(-50%); color:var(--sm-line); font-size:13px; line-height:18px; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li strong { display:block; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li span { color:var(--sm-text); }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-sr { background:#FBF3C6; border-color:#100a16; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-dc { background:rgba(113,132,241,0.12); border-color:#7184f1; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-fan, .smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-routes { background:none; border:none; padding:0; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-fan li, .smap-wrap[data-smap="wynd-pipeline"] .smap-m li.k-routes li { background:rgba(113,241,158,0.16); border-color:#3aa866; margin-bottom:6px; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.smap-wrap[data-smap="wynd-pipeline"] .smap-m-loop { color:var(--sm-loop); font-size:14px; margin:4px 0 0; }
+@media (max-width:760px) { .smap-wrap[data-smap="wynd-pipeline"] .smap-d { display:none; } .smap-wrap[data-smap="wynd-pipeline"] .smap-m { display:block; } }
+</style>
+<svg class="smap-d" viewBox="0 0 620 712" role="img" aria-label="The Grass blog pipeline: a topic is checked against existing posts, briefed and drafted in the house template, checked for links, numbers and claims, approved once in Slack with its social posts, published, then shared to X, LinkedIn and the community, with timings feeding back into the prompts."><defs><marker id="ah-wyndpipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-wyndpipeline-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mkg" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="sr" x="26.0" y="40.0" width="142.4" height="58.0" rx="10"/><text class="t" x="36.0" y="58.0"><tspan x="36.0" dy="0" class="h">1A Topic</tspan><tspan x="36.0" dy="14">Search questions</tspan><tspan x="36.0" dy="14">and the team&#x27;s list</tspan></text><a href="#pipeline" data-goto="pipeline"><rect class="hot" x="26.0" y="40.0" width="142.4" height="58.0" rx="10"><title>Show detail</title></rect></a><path class="ln" d="M168.4,69.0 L192.4,69.0" marker-end="url(#ah-wyndpipeline)"/><polygon class="dc" points="245.3,30.0 296.3,69.0 245.3,108.0 194.4,69.0"/><text class="dt" x="245.3" y="59.0" text-anchor="middle"><tspan x="245.3" dy="0">1B</tspan><tspan x="245.3" dy="14">New</tspan><tspan x="245.3" dy="14">question?</tspan></text><rect class="ex" x="194.5" y="132.0" width="101.7" height="42.0" rx="8"/><text class="et" x="245.3" y="149.0" text-anchor="middle"><tspan x="245.3" dy="0">Update the</tspan><tspan x="245.3" dy="14">existing post</tspan></text><path class="ln" d="M245.3,108.0 L245.3,130.0" marker-end="url(#ah-wyndpipeline)"/><text class="lb" x="253.3" y="123.0" text-anchor="start"><tspan x="253.3" dy="0">No</tspan></text><path class="ln" d="M296.3,69.0 L320.3,69.0" marker-end="url(#ah-wyndpipeline)"/><text class="lb" x="309.3" y="62.0" text-anchor="middle"><tspan x="309.3" dy="0">Yes</tspan></text><rect class="st" x="322.3" y="40.0" width="129.5" height="58.0" rx="10"/><text class="t" x="332.3" y="58.0"><tspan x="332.3" dy="0" class="h">1C Brief</tspan><tspan x="332.3" dy="14">Sources, outline,</tspan><tspan x="332.3" dy="14">FAQ questions</tspan></text><a href="#pipeline" data-goto="pipeline"><rect class="hot" x="322.3" y="40.0" width="129.5" height="58.0" rx="10"><title>Show detail</title></rect></a><path class="ln" d="M451.8,69.0 L475.8,69.0" marker-end="url(#ah-wyndpipeline)"/><rect class="st" x="477.8" y="40.0" width="116.6" height="58.0" rx="10"/><text class="t" x="487.8" y="58.0"><tspan x="487.8" dy="0" class="h">1D Draft</tspan><tspan x="487.8" dy="14">House template,</tspan><tspan x="487.8" dy="14">voice rules</tspan></text><a href="#voice" data-goto="voice"><rect class="hot" x="477.8" y="40.0" width="116.6" height="58.0" rx="10"><title>Show detail</title></rect></a><text class="sg" x="26.0" y="21.0"><tspan x="26.0" dy="0">1  TOPIC AND DRAFT</tspan></text><rect class="st" x="477.8" y="262.0" width="116.6" height="58.0" rx="10"/><text class="t" x="487.8" y="280.0"><tspan x="487.8" dy="0" class="h">2A Checks</tspan><tspan x="487.8" dy="14">Links, numbers,</tspan><tspan x="487.8" dy="14">claims, markup</tspan></text><a href="#voice" data-goto="voice"><rect class="hot" x="477.8" y="262.0" width="116.6" height="58.0" rx="10"><title>Show detail</title></rect></a><path class="ln" d="M477.8,291.0 L453.8,291.0" marker-end="url(#ah-wyndpipeline)"/><polygon class="dc" points="397.6,252.0 343.4,291.0 397.6,330.0 451.8,291.0"/><text class="dt" x="397.6" y="281.0" text-anchor="middle"><tspan x="397.6" dy="0">2B</tspan><tspan x="397.6" dy="14">All checks</tspan><tspan x="397.6" dy="14">pass?</tspan></text><rect class="ex" x="346.7" y="354.0" width="101.7" height="42.0" rx="8"/><text class="et" x="397.6" y="371.0" text-anchor="middle"><tspan x="397.6" dy="0">Flagged back</tspan><tspan x="397.6" dy="14">to the editor</tspan></text><path class="ln" d="M397.6,330.0 L397.6,352.0" marker-end="url(#ah-wyndpipeline)"/><text class="lb" x="389.6" y="345.0" text-anchor="end"><tspan x="389.6" dy="0">No</tspan></text><path class="ln" d="M343.4,291.0 L319.4,291.0" marker-end="url(#ah-wyndpipeline)"/><text class="lb" x="330.4" y="284.0" text-anchor="middle"><tspan x="330.4" dy="0">Yes</tspan></text><rect class="sr" x="181.5" y="262.0" width="135.9" height="58.0" rx="10"/><text class="t" x="191.5" y="280.0"><tspan x="191.5" dy="0" class="h">2C Approve</tspan><tspan x="191.5" dy="14">One Slack message:</tspan><tspan x="191.5" dy="14">post and socials</tspan></text><a href="#example" data-goto="example"><rect class="hot" x="181.5" y="262.0" width="135.9" height="58.0" rx="10"><title>Show detail</title></rect></a><path class="ln" d="M181.5,291.0 L157.5,291.0" marker-end="url(#ah-wyndpipeline)"/><rect class="st" x="45.5" y="262.0" width="110.0" height="58.0" rx="10"/><text class="t" x="55.5" y="280.0"><tspan x="55.5" dy="0" class="h">2D Publish</tspan><tspan x="55.5" dy="14">CMS draft</tspan><tspan x="55.5" dy="14">goes live</tspan></text><a href="#pipeline" data-goto="pipeline"><rect class="hot" x="45.5" y="262.0" width="110.0" height="58.0" rx="10"><title>Show detail</title></rect></a><text class="sg" x="524.1" y="243.0" text-anchor="end"><tspan x="524.1" dy="0">2  CHECK AND APPROVE</tspan></text><path class="ln" d="M594.4,69.0 L608.4,69.0 L608.4,202.0 L536.1,202.0 L536.1,260.0" marker-end="url(#ah-wyndpipeline)"/><rect class="br" x="26.0" y="474.0" width="142.4" height="44.0" rx="10"/><text class="t" x="36.0" y="492.0"><tspan x="36.0" dy="0" class="h">X</tspan><tspan x="36.0" dy="14">Approved post</tspan></text><a href="#example" data-goto="example"><rect class="hot" x="26.0" y="474.0" width="142.4" height="44.0" rx="10"><title>Show detail</title></rect></a><rect class="br" x="26.0" y="526.0" width="142.4" height="44.0" rx="10"/><text class="t" x="36.0" y="544.0"><tspan x="36.0" dy="0" class="h">LinkedIn</tspan><tspan x="36.0" dy="14">Approved post</tspan></text><a href="#example" data-goto="example"><rect class="hot" x="26.0" y="526.0" width="142.4" height="44.0" rx="10"><title>Show detail</title></rect></a><rect class="br" x="26.0" y="578.0" width="142.4" height="44.0" rx="10"/><text class="t" x="36.0" y="596.0"><tspan x="36.0" dy="0" class="h">Community</tspan><tspan x="36.0" dy="14">Discord or Telegram</tspan></text><a href="#example" data-goto="example"><rect class="hot" x="26.0" y="578.0" width="142.4" height="44.0" rx="10"><title>Show detail</title></rect></a><path class="ln" d="M168.4,548.0 L192.4,548.0" marker-end="url(#ah-wyndpipeline)"/><rect class="st" x="194.4" y="519.0" width="135.9" height="58.0" rx="10"/><text class="t" x="204.4" y="537.0"><tspan x="204.4" dy="0" class="h">3B Log</tspan><tspan x="204.4" dy="14">Retries, failures,</tspan><tspan x="204.4" dy="14">time per step</tspan></text><a href="#baseline" data-goto="baseline"><rect class="hot" x="194.4" y="519.0" width="135.9" height="58.0" rx="10"><title>Show detail</title></rect></a><text class="sg" x="109.2" y="465.0"><tspan x="109.2" dy="0">3  SHARE AND MEASURE</tspan></text><path class="ln" d="M45.5,291.0 L31.5,291.0 L31.5,424.0 L97.2,424.0 L97.2,472.0" marker-end="url(#ah-wyndpipeline)"/><path class="lp" d="M262.3,577.0 L262.3,644.0 L13.0,644.0 L13.0,69.0 L24.0,69.0" marker-end="url(#ah-wyndpipeline-g)"/><text class="lg" x="310.2" y="662.0" text-anchor="middle"><tspan x="310.2" dy="0">Each cycle&#x27;s timings and edits update the prompts and the voice rules</tspan></text><rect class="sr" x="26" y="686.0" width="24" height="18" rx="5"/><text class="kt" x="58.0" y="699.0"><tspan x="58.0" dy="0">Start or review</tspan></text><rect class="st" x="177.0" y="686.0" width="24" height="18" rx="5"/><text class="kt" x="209.0" y="699.0"><tspan x="209.0" dy="0">Step</tspan></text><polygon class="dc" points="269.8,686.0 279.8,695.0 269.8,704.0 259.8,695.0"/><text class="kt" x="291.8" y="699.0"><tspan x="291.8" dy="0">Decision</tspan></text><rect class="br" x="367.4" y="686.0" width="24" height="18" rx="5"/><text class="kt" x="399.4" y="699.0"><tspan x="399.4" dy="0">Outcome</tspan></text><rect class="ex" x="468.79999999999995" y="686.0" width="24" height="18" rx="5"/><text class="kt" x="500.8" y="699.0"><tspan x="500.8" dy="0">Exit or fallback</tspan></text></svg>
+<div class="smap-m"><div class="smap-m-row"><p class="smap-m-label">1  TOPIC AND DRAFT</p><ol><li class="k-sr"><strong><a href="#pipeline" data-goto="pipeline">1A Topic</a></strong><span>Search questions and the team&#x27;s list</span></li><li class="k-dc"><strong>1B New question?</strong><span>Yes: carry on. No: Update the existing post.</span></li><li class="k-st"><strong><a href="#pipeline" data-goto="pipeline">1C Brief</a></strong><span>Sources, outline, FAQ questions</span></li><li class="k-st"><strong><a href="#voice" data-goto="voice">1D Draft</a></strong><span>House template, voice rules</span></li></ol></div><div class="smap-m-row"><p class="smap-m-label">2  CHECK AND APPROVE</p><ol><li class="k-st"><strong><a href="#voice" data-goto="voice">2A Checks</a></strong><span>Links, numbers, claims, markup</span></li><li class="k-dc"><strong>2B All checks pass?</strong><span>Yes: carry on. No: Flagged back to the editor.</span></li><li class="k-sr"><strong><a href="#example" data-goto="example">2C Approve</a></strong><span>One Slack message: post and socials</span></li><li class="k-st"><strong><a href="#pipeline" data-goto="pipeline">2D Publish</a></strong><span>CMS draft goes live</span></li></ol></div><div class="smap-m-row"><p class="smap-m-label">3  SHARE AND MEASURE</p><ol><li class="k-fan"><ul><li class="k-br"><strong><a href="#example" data-goto="example">X</a></strong><span>Approved post</span></li><li class="k-br"><strong><a href="#example" data-goto="example">LinkedIn</a></strong><span>Approved post</span></li><li class="k-br"><strong><a href="#example" data-goto="example">Community</a></strong><span>Discord or Telegram</span></li></ul></li><li class="k-st"><strong><a href="#baseline" data-goto="baseline">3B Log</a></strong><span>Retries, failures, time per step</span></li></ol></div><p class="smap-m-loop">&#8634; Each cycle&#x27;s timings and edits update the prompts and the voice rules</p></div>
+</div>
+<!-- /smap:wynd-pipeline -->
+    <p>I'd build it in n8n, or in whatever workflow tool your team already runs, with Python steps where a node can't do the job, such as link checking, markup validation and comparing a draft against the existing library. The drafting calls go to the Claude or OpenAI API and return structured output: the brief, the draft, the title and description, and the FAQ questions each come back as fields, so every step can check them before the next one runs.</p>
+    <p>Nothing publishes without a person. The post lands in your CMS as a draft, and one Slack message carries the link, the check results and the three social drafts, with buttons to approve or send back. Once approved, the post goes live and the social posts go out through the X, LinkedIn and community APIs. A failed post retries, and if it keeps failing it lands in a log someone sees that day, not in a silent error.</p>
+
+    <h2 id="voice">Voice and claims rules</h2>
+    <p>Your posts already carry the rules. I'd write them down as a style guide and a prompt set, with five or six of your best posts as examples, so drafts start close to the house voice:</p>
+    <ul>
+      <li>Open with a direct answer in plain words before any background.</li>
+      <li>Write headings as the question a reader would type.</li>
+      <li>Use the approved privacy lines exactly, never a paraphrase.</li>
+      <li>Say "rewarded" and "points" the way your posts do, and never promise an amount.</li>
+      <li>End with key takeaways, further reading and the standard call to action.</li>
+    </ul>
+    <p>Each draft then goes through automatic checks before anyone reads it: required sections present, every link returns a page, every number has a source, privacy and reward sentences match the approved list, and the FAQ markup is valid. A draft that fails comes back with the failing line marked. It never gets fixed quietly, because the editor should see what the model got wrong.</p>
+    <p>The checks double as the quality score. I'd track how many drafts pass on the first try and how much the editor changes. If editing time doesn't fall over the first month, the prompts and examples change, not the editor's standards.</p>
+
+    <h2 id="example">A worked example from your 14 October post</h2>
+    <p>Here is what the approval message would carry for <a href="https://www.grass.io/learn/where-does-ai-training-data-come-from/" target="_blank" rel="noopener">Where Does AI Training Data Come From?</a>. I wrote these drafts from the post itself, the way the pipeline would, and checked them against its key takeaways.</p>
+
+    <div class="draft-card">
+      <p class="draft-label">X post</p>
+      <p>Where does AI training data actually come from?</p>
+      <p>At least six places: public web crawls, licensed content, user platforms, human-labelled datasets, synthetic data and consent-based networks like Grass. No single source is enough on its own.</p>
+      <p>The full breakdown: grass.io/learn/where-does-ai-training-data-come-from/</p>
+    </div>
+
+    <div class="draft-card">
+      <p class="draft-label">LinkedIn post</p>
+      <p>Most conversations about AI training data stop at "it's scraped from the web." There are at least six sources: public web crawls, licensed content, user-generated platforms, human-annotated datasets, synthetic data and consent-based distributed networks.</p>
+      <p>No single source is enough on its own. Synthetic data helps, but it can't fully replace the others. And gathering public web data at scale depends on infrastructure as well as software, including coverage across many locations.</p>
+      <p>That's where Grass fits. Our latest Learn post walks through all six: grass.io/learn/where-does-ai-training-data-come-from/</p>
+    </div>
+
+    <div class="draft-card">
+      <p class="draft-label">Community announcement</p>
+      <p>New on Learn: where AI training data comes from.</p>
+      <p>If someone asks what your node is actually doing, this is the post to send them. It covers the six sources AI teams use and where public web data fits. Your node routes requests to public websites, and Grass does not access your files, your browsing history or anything else on your computer.</p>
+      <p>Read it here: grass.io/learn/where-does-ai-training-data-come-from/</p>
+    </div>
+
+    <p>The checks on these three drafts:</p>
+    <ul class="check-list">
+      <li>The privacy sentence matches the post's own wording.</li>
+      <li>No reward amount or earnings promise appears.</li>
+      <li>The six sources match the post's key takeaways.</li>
+      <li>Every draft links to the post, and the link returns a page.</li>
+    </ul>
+
+    <h2 id="collateral">Collateral</h2>
+    <p>The same approach covers the collateral in your posting. One-pagers, case studies, decks and email sequences each get a template with fixed sections, and the pipeline fills them from sources you've approved: product docs, published posts, and customer stories once a customer agrees to be named. For data buyers, that means a one-pager per dataset type that pulls its numbers from one approved source, so the deck, the page and the email never disagree. Each piece goes through the same checks and the same approval step as a post.</p>
+
+    <h2 id="plan">Four weeks and the handoff</h2>
+    <div class="proof-table-wrap">
+      <table class="proof-table">
+        <tr><th>When</th><th>What happens</th><th>Done when</th></tr>
+        <tr><td>Week 1</td><td>Time the current process, read the CMS and community setup, agree what stays human</td><td>A baseline table the team signs off</td></tr>
+        <tr><td>Week 2</td><td>Topic check, brief, draft, checks and the CMS draft step, running on real posts</td><td>Two posts made through it, edited by your team</td></tr>
+        <tr><td>Week 3</td><td>Voice rules tuned from those edits. Social and community drafts, the Slack approval and API posting</td><td>Every approved post goes out to X, LinkedIn and the community</td></tr>
+        <tr><td>Week 4</td><td>Collateral templates, a runbook per workflow, a walkthrough of each, and a week where your team runs it while I watch</td><td>Three posts in a row at about two hours of team time, measured the same way as the baseline</td></tr>
+      </table>
+    </div>
+    <p>Each runbook covers what the workflow does, where its prompts and templates live, how to change them, what to do when a step fails, and who to ask. A change to the voice or a template should be a text edit your team makes, not a call to me.</p>
+  </div>
+
+  <div class="proof-draft">
+    <p class="section-label">Work I've shipped</p>
+    <h2 id="shipped">Systems I run today</h2>
+    <p>Each week one approved Marketing In Action issue becomes drafts for Substack, an X Article and a LinkedIn newsletter, built by agent skills, and I review every draft before it publishes. A daily job records each live post in one registry. The newsletter reaches 5,000+ subscribers at a 47.5% average open rate. <a href="/work/mia-newsletter/">See the newsletter &rarr;</a></p>
+    <p>For my own content calendar, scheduled agents read X twice a day and send me candidate posts on Telegram. Once I pick an angle, they draft in my voice, and approved posts go out at set times on four channels. <a href="/work/content-distribution-system/">See the system &rarr;</a></p>
+    <p>At FunnelEnvy I built the content system for a three-brand B2B team: a brand knowledge repository, Claude skills, a four-phase workflow with review gates, and a publish pipeline into Webflow and social. One approved asset became more than ten distribution outputs. <a href="/work/funnelenvy/">FunnelEnvy case study &rarr;</a></p>
+    <p>My email sequences live as code, 50 automations across two brands, and scripts compare what is live in Brevo with the source files before any change ships. I also publish 34 of my marketing agent skills on <a href="https://github.com/realjaymes/marketingagentskills" target="_blank" rel="noopener">GitHub</a>. <a href="/work/marketing-agent-skills/">See the skills &rarr;</a></p>
+  </div>
+
+  <div class="proof-draft">
+    <p class="section-label">Detail</p>
+    <h2 id="appendix">Appendix</h2>
+
+    <details class="apx" id="apx-posts"><summary>The 29 posts from 18 August to 14 October 2026</summary>
+      <div class="apx-body">
+        <p>Dates come from each page's Article markup. The second column is the number of questions in its FAQ markup.</p>
+        <div class="proof-table-wrap">
+          <table class="proof-table">
+            <tr><th>Date</th><th>FAQ</th><th>Post</th></tr>
+            <tr><td>14 Oct</td><td>5</td><td><a href="https://www.grass.io/learn/where-does-ai-training-data-come-from/" target="_blank" rel="noopener">Where Does AI Training Data Come From?</a></td></tr>
+            <tr><td>8 Oct</td><td>0</td><td><a href="https://www.grass.io/learn/introducing-the-grass-contents-api/" target="_blank" rel="noopener">Introducing the Grass Contents API</a></td></tr>
+            <tr><td>8 Oct</td><td>0</td><td><a href="https://www.grass.io/learn/what-is-grass-network-quality-how-the-score-works/" target="_blank" rel="noopener">What Is Grass Network Quality? How the Score Works</a></td></tr>
+            <tr><td>6 Oct</td><td>10</td><td><a href="https://www.grass.io/learn/bandwidth-sharing-vs-surveys-which-is-the-lower-effort-way-to-get-rewarded/" target="_blank" rel="noopener">Bandwidth Sharing vs. Surveys</a></td></tr>
+            <tr><td>5 Oct</td><td>0</td><td><a href="https://www.grass.io/learn/what-s-the-easiest-way-to-earn-from-my-home-internet/" target="_blank" rel="noopener">The easiest way to earn from home internet</a></td></tr>
+            <tr><td>2 Oct</td><td>0</td><td><a href="https://www.grass.io/learn/how-grass-is-structured-and-where-value-flows/" target="_blank" rel="noopener">How Grass is Structured and Where Value Flows</a></td></tr>
+            <tr><td>1 Oct</td><td>5</td><td><a href="https://www.grass.io/learn/turn-an-old-laptop-or-phone-into-a-grass-node/" target="_blank" rel="noopener">Turn an Old Laptop or Phone Into a Grass Node</a></td></tr>
+            <tr><td>29 Sep</td><td>4</td><td><a href="https://www.grass.io/learn/a-lower-effort-way-to-get-rewarded-for-unused-internet-than-surveys/" target="_blank" rel="noopener">A Lower-Effort Way to Get Rewarded for Unused Internet Than Surveys</a></td></tr>
+            <tr><td>28 Sep</td><td>0</td><td><a href="https://www.grass.io/learn/abundant-intelligence/" target="_blank" rel="noopener">Abundant Intelligence</a></td></tr>
+            <tr><td>25 Sep</td><td>12</td><td><a href="https://www.grass.io/learn/is-grass-safe-what-the-app-accesses-and-what-it-never-touches/" target="_blank" rel="noopener">Is Grass Safe? What the App Accesses and What It Never Touches</a></td></tr>
+            <tr><td>23 Sep</td><td>6</td><td><a href="https://www.grass.io/learn/what-to-do-with-an-old-laptop-or-phone-you-re-not-using-anymore/" target="_blank" rel="noopener">What to Do With an Old Laptop or Phone You're Not Using Anymore?</a></td></tr>
+            <tr><td>22 Sep</td><td>4</td><td><a href="https://www.grass.io/learn/what-is-beermoney-a-beginner-s-guide-to-low-effort-earning/" target="_blank" rel="noopener">What is 'Beermoney'?</a></td></tr>
+            <tr><td>19 Sep</td><td>4</td><td><a href="https://www.grass.io/learn/how-you-re-rewarded-for-helping-gather-public-web-data-for-ai/" target="_blank" rel="noopener">How You're Rewarded for Helping Gather Public Web Data for AI</a></td></tr>
+            <tr><td>18 Sep</td><td>4</td><td><a href="https://www.grass.io/learn/how-digital-nomads-can-earn-rewards-from-unused-internet-on-the-road/" target="_blank" rel="noopener">How Digital Nomads Can Earn Rewards From Unused Internet on the Road</a></td></tr>
+            <tr><td>17 Sep</td><td>5</td><td><a href="https://www.grass.io/learn/how-can-everyday-people-get-rewarded-from-the-ai-boom/" target="_blank" rel="noopener">How Can Everyday People Get Rewarded From the AI Boom?</a></td></tr>
+            <tr><td>9 Sep</td><td>3</td><td><a href="https://www.grass.io/learn/what-is-bandwidth-sharing/" target="_blank" rel="noopener">What is bandwidth sharing?</a></td></tr>
+            <tr><td>8 Sep</td><td>6</td><td><a href="https://www.grass.io/learn/i-measured-the-idle-hours-in-my-9-to-5-computer/" target="_blank" rel="noopener">I Measured the Idle Hours in My 9-to-5 Computer</a></td></tr>
+            <tr><td>4 Sep</td><td>7</td><td><a href="https://www.grass.io/learn/can-a-background-app-read-your-browsing-history/" target="_blank" rel="noopener">Can a background app read your browsing history?</a></td></tr>
+            <tr><td>2 Sep</td><td>20</td><td><a href="https://www.grass.io/learn/can-you-earn-rewards-from-your-home-wi-fi-while-working-remotely/" target="_blank" rel="noopener">Can You Earn Rewards From Your Home Wi-Fi While Working Remotely?</a></td></tr>
+            <tr><td>1 Sep</td><td>5</td><td><a href="https://www.grass.io/learn/how-to-set-up-grass-on-android-in-under-2-minutes/" target="_blank" rel="noopener">How to Set Up Grass on Android in Under 2 Minutes</a></td></tr>
+            <tr><td>31 Aug</td><td>0</td><td><a href="https://www.grass.io/learn/how-can-you-get-rewarded-for-the-internet-you-don-t-use/" target="_blank" rel="noopener">How Can You Get Rewarded for the Internet You Don't Use?</a></td></tr>
+            <tr><td>30 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/what-appesteem-certification-actually-checks-on-grass/" target="_blank" rel="noopener">What AppEsteem certification actually checks on Grass</a></td></tr>
+            <tr><td>28 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/grass-stuck-on-connecting-here-s-the-fix/" target="_blank" rel="noopener">Grass Stuck on "Connecting"? Here's the Fix</a></td></tr>
+            <tr><td>27 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/getting-rewarded-for-being-online-explained-simply/" target="_blank" rel="noopener">Getting Rewarded for Being Online, Explained Simply</a></td></tr>
+            <tr><td>26 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/does-grass-slow-down-your-internet-what-actually-happens/" target="_blank" rel="noopener">Does Grass Slow Down Your Internet? What Actually Happens</a></td></tr>
+            <tr><td>24 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/bandwidth-apps-in-2027-clearer-controls-become-standard/" target="_blank" rel="noopener">Bandwidth apps in 2027: clearer controls become standard</a></td></tr>
+            <tr><td>20 Aug</td><td>7</td><td><a href="https://www.grass.io/learn/set-up-grass-on-a-mac-install-verify-keep-it-running/" target="_blank" rel="noopener">Set up Grass on a Mac: install, verify, keep it running</a></td></tr>
+            <tr><td>20 Aug</td><td>6</td><td><a href="https://www.grass.io/learn/grass-points-stopped-increasing-a-troubleshooting-checklist/" target="_blank" rel="noopener">Grass Points Stopped Increasing? A Troubleshooting Checklist</a></td></tr>
+            <tr><td>18 Aug</td><td>5</td><td><a href="https://www.grass.io/learn/how-to-set-up-grass-on-every-device-desktop-extension-and-android/" target="_blank" rel="noopener">How to Set Up Grass on Every Device</a></td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="apx" id="apx-method"><summary>How I read the blog and X</summary>
+      <div class="apx-body">
+        <p>I loaded <a href="https://www.grass.io/learn/" target="_blank" rel="noopener">grass.io/learn</a>, collected every post it links to, and read each post's Article and FAQ markup and headings. grass.io/blog redirects to /learn. On X I ran two searches: <a href="https://x.com/search?q=from%3Agrass%20grass.io%2Flearn&amp;f=live" target="_blank" rel="noopener">posts from @grass linking grass.io/learn</a>, and <a href="https://x.com/search?q=from%3Agrass%20since%3A2026-08-15&amp;f=live" target="_blank" rel="noopener">everything from @grass since 15 August 2026</a>. Both were read on 11 December 2026. X search can miss posts, so I'd confirm the sharing history with your team in week one.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="button-row" style="margin-top: 40px;">
+    <a href="/work/wynd-labs/" class="button button-primary">Back to the slides</a>
+    <a href="/work/wynd-labs/files/james-praise-resume.pdf" target="_blank" class="button button-secondary">My Resume</a>
+  </div>
+</div>
+
+<script src="/script.js?v=11"></script>
+<script>
+(function () {
+  var bar = document.getElementById('proofProgressBar');
+  function updateProgress() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.proof-toc a'));
+  var sections = tocLinks.map(function (a) {
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+  function updateActiveToc() {
+    var current = null;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.getBoundingClientRect().top <= 140) current = i;
+    });
+    tocLinks.forEach(function (a, i) {
+      a.classList.toggle('is-active', i === current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveToc, { passive: true });
+  updateActiveToc();
+
+  function openFromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
