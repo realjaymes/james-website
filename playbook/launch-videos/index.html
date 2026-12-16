@@ -336,7 +336,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Cloudflare Turnstile checks for bots without a puzzle for most people. It runs on the live site only; localhost uses the test token.
   var TS_KEY='0x4AAAAAAGzVcSZ8IsRl1Lby';
   if(!LOCAL){
-    ['lm-follow-form','lm-form'].forEach(function(id){var d=document.createElement('div');d.className='cf-turnstile';d.setAttribute('data-sitekey',TS_KEY);d.setAttribute('data-appearance','interaction-only');d.setAttribute('data-size','flexible');document.getElementById(id).appendChild(d);});
+    ['lm-follow-form','lm-form'].forEach(function(id){var d=document.createElement('div');d.className='cf-turnstile';d.setAttribute('data-sitekey',TS_KEY);d.setAttribute('data-appearance','interaction-only');d.setAttribute('data-size','flexible');var f=document.getElementById(id),go=f.querySelector('button[type=submit]');f.insertBefore(d,go);});
     var ts=document.createElement('script');ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js';ts.async=true;ts.defer=true;document.head.appendChild(ts);
   }
   // Waits up to four seconds for the Turnstile token, so a fast click still sends one.
