@@ -333,19 +333,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Gate. The Worker holds the mode ("follow" or "email") and records unlocks. Endpoints are wired on localhost only until the live Worker exists.
   var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var ENDPOINT=LOCAL?'http://localhost:8027':'https://viral-builds-leads.realjaymes.workers.dev';
-  // Cloudflare Turnstile checks for bots without a puzzle for most people. It runs on the live site only; localhost uses the test token.
-  var TS_KEY='0x4AAAAAAGzVcSZ8IsRl1Lby';
-  if(!LOCAL){
-    ['lm-follow-form','lm-form'].forEach(function(id){var d=document.createElement('div');d.className='cf-turnstile';d.setAttribute('data-sitekey',TS_KEY);d.setAttribute('data-appearance','interaction-only');d.setAttribute('data-size','flexible');var f=document.getElementById(id),go=f.querySelector('button[type=submit]');f.insertBefore(d,go);});
-    var ts=document.createElement('script');ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js';ts.async=true;ts.defer=true;document.head.appendChild(ts);
-  }
-  // Waits up to four seconds for the Turnstile token, so a fast click still sends one.
-  function tokenFor(f){
-    return new Promise(function(res){
-      if(LOCAL){res('XXXX.DUMMY.TOKEN.XXXX');return;}
-      var t0=Date.now();(function poll(){var v=(f.elements['cf-turnstile-response']||{}).value;if(v||Date.now()-t0>4000){res(v||'');}else{setTimeout(poll,200);}})();
-    });
-  }
+  // No bot check yet (no volume). Localhost sends the test token the local endpoint expects.
+  function tokenFor(){return Promise.resolve(LOCAL?'XXXX.DUMMY.TOKEN.XXXX':'');}
   var LEAD_ENDPOINT=ENDPOINT?ENDPOINT+'/lead':'';
   var form=document.getElementById('lm-form'),box=document.getElementById('get'),err=document.getElementById('lm-error'),shownAt=Date.now();
   var build=form.dataset.build,followPane=document.getElementById('lm-follow'),ffForm=document.getElementById('lm-follow-form');
