@@ -9,17 +9,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-WKSZ7DQC');</script>
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
-<meta http-equiv="refresh" content="0; url=https://marketinginaction.xyz/academy/" />
-<link rel="canonical" href="https://marketinginaction.xyz/academy/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>Redirecting…</title>
-<script>window.location.replace("https://marketinginaction.xyz/academy/");</script>
+<title>Learn with James Praise</title>
+<script>
+  // jamespraise.xyz/learn is the one link for bios, talks and DMs. It sends people to the
+  // MIA router at marketinginaction.xyz/book/, tagged so the router's sheet and GA4 show
+  // they came from this site. ?path= (business, mmo, dollar, marketer) skips the router's
+  // first question; ?from= says which part of this site the click came from.
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    var local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+    var base = local ? "http://localhost:8000/book/" : "https://marketinginaction.xyz/book/";
+    var out = new URLSearchParams({
+      utm_source: "jamespraise.xyz",
+      utm_medium: "referral",
+      utm_campaign: "learn",
+      utm_content: (q.get("from") || "direct").replace(/[^a-z0-9-]/gi, "")
+    });
+    var path = q.get("path");
+    if (/^(business|mmo|dollar|marketer)$/.test(path || "")) out.set("path", path);
+    window.location.replace(base + "?" + out.toString());
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://marketinginaction.xyz/book/?utm_source=jamespraise.xyz&amp;utm_medium=referral&amp;utm_campaign=learn&amp;utm_content=direct" /></noscript>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKSZ7DQC"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<p>This page has moved. <a href="https://marketinginaction.xyz/academy/">Continue to MIA Academy</a>.</p>
+<p>Taking you to the right program. <a href="https://marketinginaction.xyz/book/?utm_source=jamespraise.xyz&amp;utm_medium=referral&amp;utm_campaign=learn&amp;utm_content=direct">Continue to Marketing In Action</a>.</p>
 </body>
 </html>

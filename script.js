@@ -340,6 +340,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // ---- Learn route clicks (GA4 via GTM custom event) ----
+  // Every link that sends a visitor toward MIA programs carries data-route (header, footer,
+  // home-a/b/c, playbook) and, where the goal is known, data-path (business, mmo, dollar, marketer).
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a[data-route]") : null;
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "learn_click",
+      route_location: link.getAttribute("data-route"),
+      route_path: link.getAttribute("data-path") || ""
+    });
+  });
+
   // ---- Case study card click tracking (GA4 via GTM custom event) ----
   document.querySelectorAll(".case-study-card-v2, .case-study-pitch-card").forEach(function (card) {
     card.addEventListener("click", function () {
