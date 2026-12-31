@@ -113,6 +113,9 @@ h1 span{position:relative;z-index:0;display:inline-block}
 .follow .fgo:hover{background:#5b6fe6}
 .follow .fgo:disabled{opacity:.6;cursor:default}
 .fstep-err{color:#b00020;font-size:14px;margin:8px 0 0}
+.done .extra{margin:14px 0 0;font-size:14px}
+.done .extra a{background:none;color:var(--link);padding:0;font-weight:400;text-decoration:underline}
+.done .extra a.btn-tg{display:inline-block;background:#229ED9;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;margin-top:8px}
 
 /* book mockup */
 .art{position:relative;display:flex;justify-content:center;align-items:center;min-height:560px}
@@ -192,7 +195,6 @@ h2 em{color:var(--purple)}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/" aria-label="James Praise home">
@@ -217,21 +219,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="follow-intro">Two quick steps, once. After that the playbook is yours in this browser.</p>
             <form id="lm-follow-form" novalidate>
               <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <div class="fstep" id="lm-step1">
+              <div class="fstep" id="lm-step2">
                 <span class="fnum">1</span>
-                <div class="fbody">
-                  <b>Follow @realjaymes on X</b>
-                  <a class="btn-follow" id="lm-follow-btn" href="https://x.com/intent/follow?screen_name=realjaymes" target="_blank" rel="noopener">Follow on X</a>
-                </div>
-              </div>
-              <div class="fstep">
-                <span class="fnum">2</span>
                 <div class="fbody">
                   <b><label for="lm-post">Paste the link to the post that brought you here</label></b>
                   <p class="fhelp">Go back to the post on X, LinkedIn, Threads, Instagram or Substack, tap Share, then Copy link.</p>
                   <input class="fin" id="lm-post" name="postUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste the post link" aria-describedby="lm-post-err" />
                   <p class="fstep-err" id="lm-post-err" role="alert" hidden></p>
                   <button type="button" class="fnolink" id="lm-nolink">No link? Someone sent it to me</button>
+                </div>
+              </div>
+              <div class="fstep" id="lm-step1">
+                <span class="fnum">2</span>
+                <div class="fbody">
+                  <b>Follow @realjaymes on X</b>
+                  <a class="btn-follow" id="lm-follow-btn" href="https://x.com/intent/follow?screen_name=realjaymes" target="_blank" rel="noopener">Follow on X</a>
                 </div>
               </div>
               <button type="submit" class="fgo">Unlock the playbook</button>
@@ -250,6 +252,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h3 id="lm-done-h">It's on its way.</h3>
             <p id="lm-done-p">Check your inbox for the download link, or open it now.</p>
             <a id="lm-pdf" href="the-launch-video-playbook-james-praise.pdf" download="The Launch Video Playbook – James Praise.pdf">Open the playbook (PDF)</a>
+            <p class="extra" id="lm-repost" hidden>If the playbook helps, <a id="lm-repost-a" href="#" target="_blank" rel="noopener">repost the post you came from</a> so more people can get it.</p>
+            <p class="extra" id="lm-tg">I've made over $100,000 from my skills. Join my Telegram channel where I show you how to earn from yours.<br><a class="btn-tg" href="https://t.me/jamesiscoaching" target="_blank" rel="noopener">Join my Telegram channel</a></p>
             <p class="next-step">Planning a product launch? The <a href="https://marketinginaction.xyz/academy/pro-bootcamp/?utm_source=jamespraise.xyz&amp;utm_medium=referral&amp;utm_campaign=launch-video-playbook&amp;utm_content=thank-you" target="_blank" rel="noopener" data-route="playbook-thank-you" data-path="marketer">AI Marketing Bootcamp</a> teaches you to plan it and build AI marketing systems around it.</p>
           </div>
           <p class="form-error" id="lm-error" role="alert" hidden>Something went wrong and your email was not saved. Please try again in a minute.</p>
@@ -350,11 +354,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     box.classList.add('is-done');remember();
     push({event:'lead_signup',lead_build:build,lead_newsletter:newsletter?'yes':'no'});
   }
-  function doneFollow(){
+  function doneFollow(link){
     document.getElementById('lm-done-h').textContent='You are in.';
     document.getElementById('lm-done-p').textContent='The playbook is yours. Open it now.';
-    box.classList.add('is-done');remember();
-    push({event:'follow_unlock',lead_build:build});
+    // A post on X gets a one-tap repost ask. Other platforms have no repost link to build.
+    var m=/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status(?:es)?\/(\d{5,25})/i.exec(link||'');
+    if(m){document.getElementById('lm-repost-a').href='https://x.com/intent/retweet?tweet_id='+m[1];document.getElementById('lm-repost').hidden=false;}
+    box.classList.add('is-done');
+    remember();
+    push({event:'follow_unlock',lead_build:build,unlock_source:platformOf(link)});
   }
   // Review only: on localhost, ?gate=follow or ?gate=email shows that gate and ignores a saved unlock.
   var preview=ENDPOINT?(new URLSearchParams(location.search).get('gate')||''):'';
@@ -388,6 +396,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /^https?:\/\/([a-z0-9-]+\.)*substack\.com\/.+/i,
     /^https?:\/\/newsletter\.marketinginaction\.xyz\/p\/.+/i];
   function isPost(t){return POST_RES.some(function(re){return re.test(t);});}
+  // Platform only, for GA4. The link itself goes to the Worker, never to GA4.
+  var PLATFORMS=['x','linkedin','threads','instagram','substack','substack'];
+  function platformOf(t){if(!t)return 'no-link';for(var i=0;i<POST_RES.length;i++){if(POST_RES[i].test(t))return PLATFORMS[i];}return 'other';}
   var BAD_LINK='That is not a link to a post. Go back to the post, tap Share, then Copy link, and paste it here.';
   var postIn=document.getElementById('lm-post'),postErr=document.getElementById('lm-post-err');
   document.getElementById('lm-follow-btn').addEventListener('click',function(){document.getElementById('lm-step1').classList.add('is-ok');});
@@ -401,16 +412,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById('lm-nolink').addEventListener('click',function(){postProblem('');sendUnlock({noLink:true});});
   function sendUnlock(extra){
     postProblem('');
-    if(!ENDPOINT){doneFollow();return;}
+    if(!ENDPOINT){doneFollow(extra.postUrl);return;}
     var btn=ffForm.querySelector('.fgo');btn.disabled=true;
     tokenFor(ffForm).then(function(tok){return fetch(ENDPOINT+'/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({
       build:build,company:ffForm.elements.company.value,elapsed_ms:Date.now()-shownAt,
       turnstile_token:tok},extra))});})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
       if(r.status===400&&j.error==='bad_post_url'){postProblem(BAD_LINK);return;}
-      doneFollow(); // a slow or failed save never blocks someone who did the steps
+      doneFollow(extra.postUrl); // a slow or failed save never blocks someone who did the steps
     });})
-    .catch(function(){doneFollow();})
+    .catch(function(){doneFollow(extra.postUrl);})
     .then(function(){btn.disabled=false;});
   }
 
@@ -429,6 +440,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .then(function(){done(newsletter);})
     .catch(function(){err.hidden=false;})
     .then(function(){btn.disabled=false;});
+  });
+  // Thank-you clicks: the PDF, the repost ask and the Telegram channel, each with the build
+  [['lm-pdf','pdf'],['lm-repost-a','repost'],['lm-tg','telegram']].forEach(function(p){
+    var el=document.getElementById(p[0]);if(!el)return;
+    var a=el.tagName==='A'?el:el.querySelector('a');
+    a.addEventListener('click',function(){push({event:'viral_click',lead_build:build,click_target:p[1]});});
   });
   // Program link clicks, same learn_click event as the rest of the site
   document.querySelectorAll('a[data-route]').forEach(function(a){
