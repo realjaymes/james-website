@@ -187,9 +187,18 @@ h2 em{color:var(--purple)}
   .row{flex-direction:column}
   .row button{width:100%}
   }
+/* Flow preview, localhost only (?flow=follow or ?flow=email) */
+.flow-bar{background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.flow-bar a{color:#fff;padding:2px 10px;border:1px solid rgba(255,255,255,.4);border-radius:999px;text-decoration:none}
+.flow-bar a.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.flow-mail{margin:22px 0 0;border:2px dashed rgba(16,10,22,.3);border-radius:12px;padding:14px 16px;background:#fff;font-size:14px;text-align:left}
+.flow-mail .meta{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.flow-mail p{margin:0 0 10px}
+.flow-mail a{color:#1155CC;background:none;padding:0;font-weight:400;text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="flow-bar" id="flow-bar" hidden></div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKSZ7DQC"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -350,8 +359,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     box.classList.remove('gate-wait');
     followPane.hidden=(mode!=='follow');form.hidden=(mode!=='email');
   }
+  // Flow preview, localhost only: ?flow=follow or ?flow=email walks the reader's path with no server, saves nothing
+  // and keeps no unlock, and the email path ends on the delivery email exactly as the Worker writes it (lead-endpoint/src/mail.js).
+  var FLOW=LOCAL?(new URLSearchParams(location.search).get('flow')||''):'';
+  if(!/^(follow|email)$/.test(FLOW))FLOW='';
+  if(FLOW){
+    var fb=document.getElementById('flow-bar');
+    fb.innerHTML='Flow preview: <a href="?flow=follow"'+(FLOW==='follow'?' class="on"':'')+'>Follow on X</a><a href="?flow=email"'+(FLOW==='email'?' class="on"':'')+'>Email</a><a href="?flow='+FLOW+'">Start again</a>';
+    fb.hidden=false;
+    remember=function(){};
+  }
+  function showMail(){
+    var pdf='https://jamespraise.xyz/playbook/launch-videos/the-launch-video-playbook-james-praise.pdf';
+    var d=document.createElement('div');d.className='flow-mail';
+    d.innerHTML='<p class="meta"><b>The email they get</b><br>From: James Praise &lt;james@academy.marketinginaction.xyz&gt;<br>Reply-to: james@marketinginaction.xyz<br>Subject: Your copy of The Launch Video Playbook</p>'+
+      '<p>Hi,</p><p>Here is The Launch Video Playbook, as promised: <a href="'+pdf+'" target="_blank" rel="noopener">open the PDF</a>.</p>'+
+      '<p>I took ten launch films apart scene by scene. Start with the first three seconds checklist, then pick the structure closest to your product and fill in its script template.</p>'+
+      '<p>I\'ve made over six figures in dollars from my skills. <a href="https://t.me/jamesiscoaching" target="_blank" rel="noopener">Join my Telegram channel</a> where I show you how to put yours to work.</p>'+
+      '<p>If you are planning a product launch, my AI Marketing Bootcamp teaches you to plan it and build the AI marketing systems around it. <a href="https://marketinginaction.xyz/academy/pro-bootcamp/" target="_blank" rel="noopener">See the Bootcamp</a>.</p>'+
+      '<p>If you reply to this email, it comes straight to me.</p><p>James<br>jamespraise.xyz</p>';
+    document.getElementById('lm-done').appendChild(d);
+  }
   function done(newsletter){
     box.classList.add('is-done');remember();
+    if(FLOW){showMail();return;}
     push({event:'lead_signup',lead_build:build,lead_newsletter:newsletter?'yes':'no'});
   }
   function doneFollow(link){
@@ -366,6 +397,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   // Review only: on localhost, ?gate=follow or ?gate=email shows that gate and ignores a saved unlock.
   var preview=ENDPOINT?(new URLSearchParams(location.search).get('gate')||''):'';
+  if(FLOW)preview=FLOW;
   if(preview==='follow'||preview==='email'){
     show(preview);
   // A return visit skips the gate. The thank-you state shows the PDF and the Bootcamp block, whichever way the reader unlocked.
@@ -412,7 +444,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById('lm-nolink').addEventListener('click',function(){postProblem('');sendUnlock({noLink:true});});
   function sendUnlock(extra){
     postProblem('');
-    if(!ENDPOINT){doneFollow(extra.postUrl);return;}
+    if(!ENDPOINT||FLOW){doneFollow(extra.postUrl);return;}
     var btn=ffForm.querySelector('.fgo');btn.disabled=true;
     tokenFor(ffForm).then(function(tok){return fetch(ENDPOINT+'/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({
       build:build,company:ffForm.elements.company.value,elapsed_ms:Date.now()-shownAt,
@@ -429,7 +461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var newsletter=form.elements.updates.checked;
-    if(!LEAD_ENDPOINT){done(newsletter);return;}
+    if(!LEAD_ENDPOINT||FLOW){done(newsletter);return;}
     err.hidden=true;
     var btn=form.querySelector('button');btn.disabled=true;
     tokenFor(form).then(function(tok){return fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
